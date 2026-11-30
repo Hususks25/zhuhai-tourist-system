@@ -1,0 +1,100 @@
+/* ─────────────────────────────────────────────────────────────
+   珠海文旅 · 设计令牌
+   基调：浅灰 + 纯白 + 暖灰；全站仅一个强调色，只用于最核心按钮
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* 表面 */
+  --surface-page: #f2f1ee;      /* 页面底：暖浅灰 */
+  --surface-card: #ffffff;      /* 卡片：纯白 */
+  --surface-sunken: #f7f6f3;    /* 内嵌凹槽：暖灰 */
+  --surface-float: rgba(255, 255, 255, 0.62); /* 浮动面板半透明底 */
+
+  /* 中性色阶（偏暖） */
+  --ink-900: #23211e;
+  --ink-700: #45413c;
+  --ink-500: #7a746d;
+  --ink-400: #9a938b;
+  --ink-300: #bdb6ad;
+  --line-strong: #e0dcd5;
+  --line-soft: #eae7e1;
+
+  /* 唯一强调色：只给最核心按钮 / 当前激活项 */
+  --accent: #2f6b5f;
+  --accent-hover: #275a50;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(47, 107, 95, 0.09);
+
+  /* 状态（非强调，仅用于语义标注，均为低饱和） */
+  --state-danger: #b4544a;
+  --state-danger-soft: #f6ebe9;
+  --state-warn: #a97a33;
+  --state-warn-soft: #f7f0e4;
+  --state-ok: #5d7d54;
+  --state-ok-soft: #edf2ea;
+
+  /* 阴影：低透明度柔和 */
+  --shadow-float: 0 8px 32px rgba(45, 40, 35, 0.07), 0 1px 2px rgba(45, 40, 35, 0.04);
+  --shadow-card: 0 1px 2px rgba(45, 40, 35, 0.04), 0 8px 24px rgba(45, 40, 35, 0.05);
+  --shadow-lift: 0 16px 48px rgba(45, 40, 35, 0.12), 0 2px 6px rgba(45, 40, 35, 0.05);
+  --hairline-light: rgba(255, 255, 255, 0.92); /* 亮白描边 */
+
+  /* 圆角 */
+  --r-side: 20px;
+  --r-card: 18px;
+  --r-ctrl: 12px;
+
+  /* 字体 */
+  --font: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-num: 'SF Mono', 'JetBrains Mono', 'Roboto Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* 数字等宽 */
+  --mono-figure: tabular-nums;
+}
+
+/* 连续曲率圆角（squircle）—— CSS 原生不支持，用 SVG 遮罩提供超椭圆轮廓 */
+.r-squircle {
+  border-radius: var(--r-card);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface-page);
+  color: var(--ink-700);
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 说明文字：不用斜体（全站统一禁用 italic） */
+em, i, cite, dfn { font-style: normal; }
+
+/* 数字展示：仅数字使用等宽字体 */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: var(--mono-figure);
+  letter-spacing: -0.01em;
+}
+
+/* 标题层级：小标题字号略大 */
+.t-lg { font-size: 20px; font-weight: 600; color: var(--ink-900); letter-spacing: -0.01em; line-height: 1.35; }
+.t-md { font-size: 15px; font-weight: 600; color: var(--ink-900); line-height: 1.45; }
+.t-sm { font-size: 13.5px; font-weight: 600; color: var(--ink-700); line-height: 1.5; }
+.t-body { font-size: 12.5px; color: var(--ink-500); line-height: 1.7; }
+.t-cap { font-size: 11.5px; color: var(--ink-400); line-height: 1.6; }
+
+button { font-family: inherit; }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #ddd8d0; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: #cdc6bc; }
+::-webkit-scrollbar-track { background: transparent; }

@@ -1,0 +1,26 @@
+-- =====================================================
+-- backup_recovery.txt
+-- 备份与恢复说明（文字版，保留作备用）
+--
+-- 【首选】用脚本，别手打命令：
+--   备份：bash scripts/backup.sh           （Windows 可直接双击 scripts\backup.bat）
+--   恢复：bash scripts/restore.sh backups\zhuhai_tourism_db_时间戳.sql
+--   脚本自带完整性自检、恢复前安全备份、恢复后行数对比，
+--   完整演练过程见 docs/备份恢复演练记录.md
+--
+-- 【备用】手工命令：需要在 Windows CMD 终端执行，
+--        不要粘贴到 MySQL 客户端里跑。
+-- --------------------------
+-- CMD 备份命令
+-- --------------------------
+-- mysqldump -uroot -p --default-character-set=utf8mb4 --single-transaction --routines --triggers --databases zhuhai_tourism_db > zhuhai_tourism_backup.sql
+
+-- --------------------------
+-- CMD 恢复命令
+-- --------------------------
+-- mysql -uroot -p --default-character-set=utf8mb4 < zhuhai_tourism_backup.sql
+
+-- MySQL 内部仅做文字记录，无实际业务执行效果
+SELECT '备份：优先使用 scripts/backup.sh（或 backup.bat）' AS note;
+SELECT '恢复：优先使用 scripts/restore.sh（或 restore.bat）' AS note;
+SELECT '演练记录：docs/备份恢复演练记录.md' AS note;

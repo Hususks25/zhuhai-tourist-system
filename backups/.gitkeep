@@ -1,0 +1,1 @@
+# 此目录用于存放 mysqldump 备份产物（*.sql 已被 .gitignore 排除，不会入库）

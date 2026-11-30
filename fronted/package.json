@@ -1,0 +1,28 @@
+{
+  "name": "zhuhai-tourism-frontend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "verify:coords": "node scripts/verify-coords.mjs",
+    "build:single": "vite build && node scripts/build-single.mjs",
+    "build:html": "vite build && node scripts/build-single.mjs"
+  },
+  "dependencies": {
+    "echarts": "^5.6.0",
+    "echarts-wordcloud": "^2.1.0",
+    "pinia": "^2.2.6",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0",
+    "vue-tsc": "^2.2.0"
+  },
+  "description": "珠海文旅服务与游客评价数据系统 · 前端"
+}

@@ -1,0 +1,60 @@
+# ============================================================
+# 珠海文旅服务与游客评价数据系统 —— Git 忽略规则
+# 目标：只提交源码、脚本、SQL 建库脚本与文档；
+#       排除依赖、构建产物、本地私有配置、数据库导出与临时文件。
+# ============================================================
+
+# ---------- Python / 后端 ----------
+__pycache__/
+*.py[cod]
+*$py.class
+backend/.venv/
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------- 前端 / Node ----------
+fronted/node_modules/
+node_modules/
+fronted/dist/
+dist/
+fronted/.vite/
+.vite/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- 本地私有配置（含明文口令，绝不入库） ----------
+backend/.env
+fronted/.env.local
+.env
+.env.local
+*.local.env
+
+# ---------- 数据库导出（含真实数据，不入库） ----------
+backups/*.sql
+backups/*.dump
+sql/backup_before_member2.sql
+sql/zhuhai_tourism_backup.sql
+*.dump
+
+# ---------- 日志与临时文件 ----------
+*.log
+logs/
+tmp/
+.tmp*
+*.tmp
+*.bak
+*.swp
+~$*
+
+# ---------- 编辑器 / 系统 ----------
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
